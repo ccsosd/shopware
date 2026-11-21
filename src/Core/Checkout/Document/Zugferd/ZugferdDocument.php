@@ -170,7 +170,7 @@ class ZugferdDocument
     /**
      * @internal
      *
-     * States the category of the exemption on every position, with the buyer VAT ID and the delivery address it requires.
+     * States the category of the exemption on every position, with the buyer VAT ID and, if the category needs one, the delivery address.
      * Without one, the positions keep their rate-based category. Must come before the positions and taxes.
      */
     public function withTaxExemption(?TaxExemptionView $taxExemption): self
@@ -182,8 +182,13 @@ class ZugferdDocument
         $this->taxExemption = $taxExemption;
         $deliveryAddress = $taxExemption->deliveryAddress;
 
+        $this->zugferdBuilder->addDocumentBuyerTaxRegistration(ZugferdReferenceCodeQualifiers::VAT_REGI_NUMB, $taxExemption->buyerVatId);
+
+        if ($deliveryAddress === null) {
+            return $this;
+        }
+
         $this->zugferdBuilder
-            ->addDocumentBuyerTaxRegistration(ZugferdReferenceCodeQualifiers::VAT_REGI_NUMB, $taxExemption->buyerVatId)
             ->setDocumentShipTo()
             ->setDocumentShipToAddress(
                 lineOne: $deliveryAddress->getStreet(),

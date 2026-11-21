@@ -134,6 +134,9 @@ class ZugferdBuilder
                 $this->intraCommunityTaxResolver->getIntraCommunityVatId($order),
                 $this->intraCommunityTaxResolver->getShippingAddress($order),
                 $config->getVatId(),
+            ) ?? TaxExemptionView::fromReverseCharge(
+                $this->intraCommunityTaxResolver->getReverseChargeVatId($order),
+                $config->getVatId(),
             ))
             ->withDocumentInformation($config->getDocumentDate() ?? 'now', $config->getDocumentNumber() ?? '', $order->getCurrency()?->getIsoCode() ?? '', $documentType)
             ->withDelivery($order->getDeliveries() ?? new OrderDeliveryCollection())
