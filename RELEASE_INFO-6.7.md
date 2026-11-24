@@ -15,6 +15,19 @@ If you generate types from the schema, regenerate them and handle `null` for the
 
 The system config key `core.app.shopId` is deprecated, read the shop ID from `core.app.shopIdV2` instead.
 
+## Administration
+
+### Variants lead back to their main product
+
+The back button of the variant detail page now leads to its main product and reads "Main product".
+The back link above its content is removed.
+The block `sw_product_detail_content_top` stays, but is empty.
+
+### Settings smart bar titles drop the "Settings ›" prefix
+
+Settings pages no longer start their smart bar title with "Settings ›", since the back button names the settings.
+Settings pages of extensions can drop that prefix as well.
+
 # 6.7.17.0
 
 ## Critical Fixes
@@ -1102,13 +1115,6 @@ With `ENABLE_OPENSEARCH_FOR_ADMIN_API`, run `bin/console es:admin:index` after t
 The back button of `sw-page` shows the title of the module its parent route belongs to, e.g. "Products" on a product detail page.
 Without a resolvable title it shows only the icon, labelled "Go back".
 Pages whose route hierarchy does not lead back to where users expect can pass the new optional `backRoute` and `backLabel` props of `sw-page`.
-The variant detail page uses them to lead back to its main product.
-The back link above its content is removed.
-The block `sw_product_detail_content_top` stays, but is empty.
-
-Settings pages no longer start their smart bar title with "Settings ›", since the back button names the settings.
-Settings pages of extensions can drop that prefix as well.
-
 ### Custom fields on the customer create page
 
 The customer create page now shows the custom field sets assigned to customers, so custom fields can be filled in when a customer is created.
