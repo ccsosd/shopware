@@ -104,6 +104,7 @@ final class ProductAdminSearchIndexer extends AbstractAdminIndexer
         if (Feature::isActive('ENABLE_OPENSEARCH_FOR_ADMIN_API')) {
             $inheritedChangeIds = $event->getPrimaryKeysWithPropertyChange($this->getEntity(), [
                 'active',
+                'coverId',
                 'manufacturerId',
                 'price',
                 'releaseDate',
